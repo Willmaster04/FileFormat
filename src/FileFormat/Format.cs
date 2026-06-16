@@ -14,7 +14,8 @@ namespace FileFormat.Format
         public string Metadata = "My meta data";
         public int DataOffset = 0;  // Calculated during serialization
 
-        public int myInt = 123;
+        public int x;
+        public int y;
 
         public byte[] Serialise()
         {
@@ -30,7 +31,8 @@ namespace FileFormat.Format
 
             // Seek to data offset and write payload
             SimpleIO.Seek(stream, dataOffset, SeekOrigin.Begin);
-            SimpleIO.WriteInt(stream, myInt);
+            SimpleIO.WriteInt(stream, x);
+            SimpleIO.WriteInt(stream, y);
 
             return stream.ToArray();
         }
@@ -54,22 +56,26 @@ namespace FileFormat.Format
             var dataOffset = SimpleIO.ReadInt(stream);
 
             SimpleIO.Seek(stream, dataOffset, SeekOrigin.Begin);
-            var myInt = SimpleIO.ReadInt(stream);
+            var x = SimpleIO.ReadInt(stream);
+            var y = SimpleIO.ReadInt(stream);
 
-            var result = new Format();
-            result.Magic = magic;
-            result.Version = version;
-            result.Metadata = metadata;
-            result.DataOffset = dataOffset;
-            result.myInt = myInt;
+            var result = new Format
+            {
+                Magic = magic,
+                Version = version,
+                Metadata = metadata,
+                DataOffset = dataOffset,
+                x = x,
+                y = y
+            };
 
             return result;
         }
 
-        public static void WriteToFile(string path, Format format)
+        public void WriteToFile(string path)
         {
             path += Extension;
-            var data = format.Serialise();
+            var data = this.Serialise();
             File.WriteAllBytes(path, data);
         }
 
