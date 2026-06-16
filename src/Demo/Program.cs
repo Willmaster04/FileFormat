@@ -16,8 +16,8 @@ public class Program
             y = result.Y
         };
 
-        vectorFile.WriteToFile("vector_file.ff");
-        var deserializedVectorFile = Format.ReadFromFile("vector_file.ff");
+        vectorFile.WriteToFile("vector_file");
+        var deserializedVectorFile = Format.ReadFromFile("vector_file");
         Console.WriteLine($"Deserialized Vector: x = {deserializedVectorFile.x}, y = {deserializedVectorFile.y}");
     }
 }

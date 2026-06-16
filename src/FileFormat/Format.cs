@@ -75,7 +75,7 @@ namespace FileFormat.Format
         public void WriteToFile(string path)
         {
             path += Extension;
-            var data = this.Serialise();
+            var data = Serialise();
             File.WriteAllBytes(path, data);
         }
 
